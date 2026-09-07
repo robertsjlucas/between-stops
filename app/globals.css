@@ -4258,3 +4258,27 @@ img[src*="between-stops-logo-dark.png"] {
 body[data-hide-platform-feedback="true"] .platformFeedback {
   display: none;
 }
+
+
+/* Passenger active journey cancellation */
+
+.cancelExperienceButton,
+.cancelCurrentJourneyButton {
+  width: 100%;
+  margin-top: 9px;
+  padding: 13px 18px;
+  border: 1px solid #d7d9dc;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #66645f;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 750;
+  cursor: pointer;
+}
+
+.cancelExperienceButton:hover,
+.cancelCurrentJourneyButton:hover {
+  border-color: #b9bdc2;
+  color: #373737;
+}

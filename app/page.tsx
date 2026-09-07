@@ -270,7 +270,6 @@ export default async function LandingPage() {
               href="/tours"
             >
               Explore journeys
-              <span>↗</span>
             </Link>
 
             <a

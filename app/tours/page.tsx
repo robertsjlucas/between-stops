@@ -168,6 +168,7 @@ type PersistedJourneyState = {
   triggeredStoryIds?: string[];
   audioQueueIds?: string[];
   activeAudioStoryId?: string | null;
+  journeyId?: string | null;
   savedAt: string;
 };
 
@@ -1395,6 +1396,11 @@ export default function Home() {
           setAudioQueueIds(
             Array.from(new Set(interruptedAudioIds))
           );
+
+          analyticsJourneyIdRef.current =
+            typeof restored.journeyId === "string"
+              ? restored.journeyId
+              : null;
         }
       } catch {
         localStorage.removeItem(
@@ -1444,6 +1450,8 @@ export default function Home() {
       triggeredStoryIds,
       audioQueueIds,
       activeAudioStoryId,
+      journeyId:
+        analyticsJourneyIdRef.current,
       savedAt: new Date().toISOString(),
     };
 
@@ -3903,6 +3911,41 @@ export default function Home() {
 
     if (!option) return;
 
+    const audio =
+      audioElementRef.current;
+
+    audio?.pause();
+
+    if (audio) {
+      audio.currentTime = 0;
+      audio.removeAttribute("src");
+      audio.load();
+    }
+
+    /*
+      A resumed journey should follow the
+      passenger's fresh physical position,
+      not an audio queue saved earlier.
+    */
+    setAudioQueueIds([]);
+    setActiveAudioStoryId(null);
+    setAudioPlaybackStatus("idle");
+    setBrandAnnouncement(null);
+
+    interruptedStoryIdRef.current = null;
+
+    resumeAfterTimestampRef.current =
+      simulatorEnabled
+        ? null
+        : Date.now();
+
+    previousRouteStatus.current = null;
+    previousMotionReadingRef.current = null;
+
+    if (!simulatorEnabled) {
+      setLocation(null);
+    }
+
     setSelectedExperienceId(
       option.experience.id
     );
@@ -3910,16 +3953,108 @@ export default function Home() {
     setDirection(
       activeJourneyDirection
     );
+
     setDirectionMode("manual");
     setDirectionDetecting(false);
 
     setWatching(!simulatorEnabled);
     setScreen("journey");
+
     recordDiagnostic(
       "journey_resumed",
-      "Journey resumed from its saved progress.",
+      "Journey resumed from a fresh location.",
       { journeyProgress }
     );
+  }
+
+  function cancelFreeExperience() {
+    if (
+      !activeJourneyExperienceId ||
+      activeOption?.accessType !== "free"
+    ) {
+      return;
+    }
+
+    if (
+      !window.confirm(
+        "Cancel this experience? Your current progress will be cleared."
+      )
+    ) {
+      return;
+    }
+
+    const cancelledExperienceId =
+      activeJourneyExperienceId;
+
+    const cancelledJourneyId =
+      analyticsJourneyIdRef.current;
+
+    const audio =
+      audioElementRef.current;
+
+    audio?.pause();
+
+    if (audio) {
+      audio.currentTime = 0;
+      audio.removeAttribute("src");
+      audio.load();
+    }
+
+    if (
+      !simulatorEnabled &&
+      cancelledJourneyId
+    ) {
+      void recordTourAnalyticsEvent(
+        createClient(),
+        {
+          eventType: "tour_cancelled",
+          experienceId:
+            cancelledExperienceId,
+          journeyId:
+            cancelledJourneyId,
+        }
+      ).catch(() => undefined);
+    }
+
+    localStorage.removeItem(
+      "between-stops-active-journey"
+    );
+
+    setWatching(false);
+    setVehicleMoving(false);
+
+    setActiveJourneyExperienceId(null);
+    setActiveJourneyStructure("single");
+    setJourneyPhase("travelling");
+    setActiveJourneyLegId(null);
+
+    setJourneyProgress(0);
+    setJourneyCompleted(false);
+
+    setTriggeredStoryIds([]);
+    setAudioQueueIds([]);
+    setActiveAudioStoryId(null);
+    setAudioPlaybackStatus("idle");
+    setBrandAnnouncement(null);
+
+    journeyStartedNearOrigin.current = false;
+    detectionStartProgress.current = null;
+    previousRouteStatus.current = null;
+    previousStoryId.current = null;
+    previousMotionReadingRef.current = null;
+    resumeAfterTimestampRef.current = null;
+    interruptedStoryIdRef.current = null;
+
+    finalAnnouncementPlayedRef.current = false;
+    endAnnouncementPlayedRef.current = false;
+    completionOccurredThisSessionRef.current = false;
+
+    analyticsJourneyIdRef.current = null;
+
+    setDiagnosticEvents([]);
+    setError("");
+
+    setScreen("overview");
   }
 
   function goToExperienceOverview() {
@@ -4586,6 +4721,16 @@ export default function Home() {
                 </div>
               </div>
             </button>
+
+            {activeOption.accessType === "free" && (
+              <button
+                type="button"
+                className="cancelCurrentJourneyButton"
+                onClick={cancelFreeExperience}
+              >
+                Cancel experience
+              </button>
+            )}
           </section>
         )}
 
@@ -5361,12 +5506,24 @@ export default function Home() {
               Completed ✓
             </button>
           ) : selectedJourneyIsActive ? (
-            <button
-              className="primaryButton"
-              onClick={resumeExperience}
-            >
-              Resume experience
-            </button>
+            <>
+              <button
+                className="primaryButton"
+                onClick={resumeExperience}
+              >
+                Resume experience
+              </button>
+
+              {selectedOption.accessType === "free" && (
+                <button
+                  type="button"
+                  className="cancelExperienceButton"
+                  onClick={cancelFreeExperience}
+                >
+                  Cancel experience
+                </button>
+              )}
+            </>
           ) : selectedOption.accessType === "paid" &&
             !selectedTourPurchased ? (
             <button

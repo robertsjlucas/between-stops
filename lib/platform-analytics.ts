@@ -13,7 +13,11 @@ function getDeviceToken() {
 export async function recordTourAnalyticsEvent(
   supabase: SupabaseClient,
   event: {
-    eventType: "tour_started" | "tour_completed" | "recommendation_clicked";
+    eventType:
+      | "tour_started"
+      | "tour_completed"
+      | "tour_cancelled"
+      | "recommendation_clicked";
     experienceId: string;
     journeyId?: string;
     recommendationId?: string;
