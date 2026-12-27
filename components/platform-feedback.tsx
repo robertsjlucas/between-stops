@@ -1,9 +1,11 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import { useState, type FormEvent } from "react";
 import { createClient } from "@/lib/supabase/client";
 
 export function PlatformFeedback() {
+  const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [type, setType] = useState<"issue" | "idea">("issue");
   const [message, setMessage] = useState("");
@@ -30,6 +32,8 @@ export function PlatformFeedback() {
     setMessage("");
     setStatus("Thank you. Your report has been sent.");
   }
+
+  if (pathname === "/" || pathname === "/drives") return null;
 
   return (
     <div className="platformFeedback">

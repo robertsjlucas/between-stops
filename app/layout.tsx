@@ -20,7 +20,7 @@ export const metadata: Metadata = {
     template: "%s · Beyond the Stops",
   },
   description:
-    "Discover the stories, places and people you're passing as you travel by bus, tram or train.",
+    "Discover the stories behind the places you pass, on foot, by public transport or on the road.",
   applicationName: "Beyond the Stops",
 };
 

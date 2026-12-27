@@ -50,7 +50,7 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  if (event.request.mode === "navigate") {
+  if (event.request.mode === "navigate" && url.origin === self.location.origin && url.pathname === "/tours") {
     event.respondWith(
       fetch(event.request)
         .then(async (response) => {

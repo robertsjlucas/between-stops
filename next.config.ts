@@ -1,6 +1,15 @@
 import type { NextConfig } from "next";
 
+const walksZone = "https://walks.beyondthestops.com";
+
 const nextConfig: NextConfig = {
+  async rewrites() {
+    return [
+      { source: "/walks", destination: `${walksZone}/walks` },
+      { source: "/walks/:path+", destination: `${walksZone}/walks/:path+` },
+      { source: "/walks-static/:path+", destination: `${walksZone}/walks-static/:path+` },
+    ];
+  },
   async headers() {
     return [
       {
