@@ -107,3 +107,6 @@
   .bts-home-card:only-child {flex-direction:column}
   .bts-home-card:only-child .bts-home-card-image {width:100%;height:200px;min-height:0}
 }
+
+/* The transport shell adds padding for legacy screens; full-width public homepages do not use it. */
+body:has(> .bts-home) {padding:0}
