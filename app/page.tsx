@@ -37,7 +37,7 @@ export default function HomePage() {
               <h2>{experience.name}</h2>
               <p>{experience.description}</p>
             </div>
-            <span className="umbrellaAction">{experience.action}<span aria-hidden="true">↗</span></span>
+            <span className="umbrellaAction">{experience.action}</span>
           </a>
         ))}
       </nav>

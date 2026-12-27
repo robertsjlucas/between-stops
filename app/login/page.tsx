@@ -142,7 +142,7 @@ export default function LoginPage() {
             {view === "signin" ? (
               <><button onClick={() => showView("forgot")}>Forgotten password?</button><button onClick={() => showView("signup")}>Create an account</button></>
             ) : (
-              <button onClick={() => showView("signin")}>← Back to sign in</button>
+              <button onClick={() => showView("signin")}>Back to sign in</button>
             )}
           </div>
         </div>

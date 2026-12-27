@@ -1,500 +1,60 @@
-import { BrandLockup } from "@/components/brand-lockup";
 import type { Metadata } from "next";
-import Link from "next/link";
-
-import { TransportIcon } from "@/components/transport-icon";
-import {
-  loadPublishedExperiences,
-  type PublicExperienceOption,
-} from "@/lib/public-experiences";
-import {
-  chooseHomepageImages,
-  loadHomepageImages,
-} from "@/lib/homepage-images";
+import { BrandHome, HomeHero, HomeSection, ExperienceCard, HomeSteps, HomeCallout } from "@/components/brand-home";
+import { loadPublishedExperiences, type PublicExperienceOption } from "@/lib/public-experiences";
+import { chooseHomepageImages, loadHomepageImages } from "@/lib/homepage-images";
 import { createPublicServerClient } from "@/lib/supabase/public-server";
-
-import "../home.css";
+import "../brand-home.css";
 
 export const dynamic = "force-dynamic";
-
 export const metadata: Metadata = {
+  title: "Self-guided audio tours by bus, tram and train",
+  description: "Discover Edinburgh and beyond with location-aware audio tours on public transport. Explore bus and tram journeys, hear local stories and find free and paid experiences.",
   icons: { icon: "/branding/bts-rides.svg" },
-  title: "Audio guides for public transport journeys",
-  description:
-    "Discover stories, places and people as you travel by bus, tram or train. Location-aware audio experiences for journeys you are already making.",
-  alternates: {
-    canonical: "/rides",
-  },
-  openGraph: {
-    title:
-      "Audio guides for public transport journeys",
-    description:
-      "Discover stories, places and people as you travel by bus, tram or train.",
-    type: "website",
-    url: "/rides",
-  },
-  twitter: {
-    card: "summary",
-    title:
-      "Audio guides for public transport journeys",
-    description:
-      "Discover stories, places and people as you travel by bus, tram or train.",
-  },
+  alternates: { canonical: "/rides" },
+  openGraph: { title: "Beyond the Stops Rides | Public transport audio tours", description: "Explore self-guided audio journeys on buses, trams and trains.", type: "website", url: "/rides" },
+  twitter: { card: "summary", title: "Beyond the Stops Rides | Public transport audio tours", description: "Discover stories as you travel by public transport." },
 };
 
-const CURRENT_CITY = "Edinburgh";
+const browse = { label: "Find a journey", href: "/tours" };
+const guides = { label: "Create a tour", href: "/guides" };
+const signin = { label: "Guide sign in", href: "/login?next=/creator" };
 
-function tourHref(
-  option: PublicExperienceOption
-) {
-  if (
-    option.countrySlug &&
-    option.citySlug &&
-    option.slug
-  ) {
-    return `/${option.countrySlug}/${option.citySlug}/experiences/${option.slug}`;
-  }
-
+function tourHref(option: PublicExperienceOption) {
+  if (option.countrySlug && option.citySlug && option.slug) return `/${option.countrySlug}/${option.citySlug}/experiences/${option.slug}`;
   return `/tours?tour=${option.experience.id}`;
 }
 
-function formatPrice(
-  option: PublicExperienceOption
-) {
-  if (
-    option.accessType === "free" ||
-    option.pricePence === undefined
-  ) {
-    return option.accessType === "free"
-      ? "Free"
-      : "Explore";
-  }
-
-  return new Intl.NumberFormat(
-    "en-GB",
-    {
-      style: "currency",
-      currency: option.currency,
-    }
-  ).format(
-    option.pricePence / 100
-  );
-}
-
-function TourListing({
-  option,
-  number,
-}: {
-  option: PublicExperienceOption;
-  number: number;
-}) {
-  return (
-    <Link
-      className="editorialTour"
-      href={tourHref(option)}
-    >
-      <span className="editorialTourNumber">
-        {String(number).padStart(2, "0")}
-      </span>
-
-      <div className="editorialTourMain">
-        <p>
-          <TransportIcon
-            mode={option.route.mode}
-          />
-          {option.badge}
-        </p>
-
-        <h3>
-          {option.experience.title}
-        </h3>
-
-        <span>
-          {option.creator?.displayName ??
-            "Beyond the Stops"}
-        </span>
-      </div>
-
-      <div className="editorialTourMeta">
-        <span>
-          About{" "}
-          {
-            option.experience
-              .durationMinutes
-          }{" "}
-          mins
-        </span>
-
-        <strong>
-          {formatPrice(option)}
-        </strong>
-      </div>
-
-      <span
-        className="editorialTourArrow"
-        aria-hidden="true"
-      >
-        ↗
-      </span>
-    </Link>
-  );
+function formatPrice(option: PublicExperienceOption) {
+  if (option.accessType === "free") return "Free";
+  if (option.pricePence === undefined) return undefined;
+  return new Intl.NumberFormat("en-GB", { style: "currency", currency: option.currency }).format(option.pricePence / 100);
 }
 
 export default async function LandingPage() {
-  const supabase =
-    createPublicServerClient();
+  const supabase = createPublicServerClient();
+  const [tours, images] = await Promise.all([
+    loadPublishedExperiences(supabase).catch(() => [] as PublicExperienceOption[]),
+    loadHomepageImages(supabase, { city: "Edinburgh" }).catch(() => []),
+  ]);
+  const platformImages = chooseHomepageImages(images, "Edinburgh");
+  const heroImage = platformImages.find(image => image.isHero) ?? platformImages[0];
+  const shownTours = [...tours.filter(tour => tour.featuredRank !== undefined), ...tours.filter(tour => tour.featuredRank === undefined)].slice(0, 4);
+  const heroTour = shownTours.find(tour => tour.coverImageUrl);
 
-  let tours:
-    PublicExperienceOption[] = [];
-
-  let platformImages =
-    await loadHomepageImages(
-      supabase,
-      {
-        city: CURRENT_CITY,
-      }
-    ).catch(() => []);
-
-  try {
-    tours =
-      await loadPublishedExperiences(
-        supabase
-      );
-  } catch {
-    // Keep the public introduction
-    // available if the catalogue is
-    // temporarily unavailable.
-  }
-
-  platformImages =
-    chooseHomepageImages(
-      platformImages,
-      CURRENT_CITY
-    );
-
-  const heroImage =
-    platformImages.find(
-      (image) => image.isHero
-    ) ??
-    platformImages[0] ??
-    null;
-
-  const secondaryImage =
-    platformImages.find(
-      (image) =>
-        image.id !== heroImage?.id
-    ) ??
-    null;
-
-  const thirdImage =
-    platformImages.find(
-      (image) =>
-        image.id !== heroImage?.id &&
-        image.id !==
-          secondaryImage?.id
-    ) ??
-    null;
-
-  const featured =
-    tours
-      .filter(
-        (tour) =>
-          tour.featuredRank !==
-          undefined
-      )
-      .slice(0, 4);
-
-  const shownTours =
-    (
-      featured.length > 0
-        ? featured
-        : tours
-    ).slice(0, 4);
-
-  return (
-    <main className="landingPage">
-      <header className="landingHeader">
-        <Link
-          className="landingBrand"
-          href="/"
-          aria-label="Beyond the Stops home"
-        >
-          <BrandLockup brand="rides" />
-        </Link>
-
-        <nav
-          aria-label="Main navigation"
-        >
-          <Link href="/tours">
-            Explore journeys
-          </Link>
-
-          <Link href="/guides">
-            Create a tour
-          </Link>
-
-          <Link
-            className="landingSignIn"
-            href="/login?next=/creator"
-          >
-            Guide sign in
-          </Link>
-        </nav>
-      </header>
-
-      <section className="landingHero">
-        <div className="landingHeroCopy">
-          <p className="landingKicker">
-            STORIES FOR THE JOURNEY
-          </p>
-
-          <h1>
-            Look out.
-            <br />
-            Listen in.
-          </h1>
-
-          <p className="landingIntro">
-            Audio experiences that
-            unfold as you travel
-            through the city.
-          </p>
-
-          <div className="landingActions">
-            <Link
-              className="primaryLandingButton"
-              href="/tours"
-            >
-              Explore journeys
-            </Link>
-
-            <a
-              className="secondaryLandingButton"
-              href="#how-it-works"
-            >
-              How it works
-            </a>
-          </div>
-        </div>
-
-        <div className="landingHeroMedia">
-          <div className="windowFrame heroWindow">
-            {heroImage?.imageUrl ? (
-              <img
-                src={
-                  heroImage.imageUrl
-                }
-                alt={
-                  heroImage.altText
-                }
-              />
-            ) : (
-              <div className="brandFallback">
-                <img
-                  src="/branding/bts-rides.svg"
-                  alt=""
-                />
-              </div>
-            )}
-          </div>
-
-          <p className="heroLocation">
-            <span />
-            {CURRENT_CITY}
-          </p>
-        </div>
-      </section>
-
-      <section
-        className="landingStatement"
-        id="how-it-works"
-      >
-        <div>
-          <p className="landingKicker">
-            BETWEEN A AND B
-          </p>
-
-          <h2>
-            The journey was
-            interesting all along.
-          </h2>
-        </div>
-
-        <p>
-          Beyond the Stops turns
-          ordinary public transport
-          journeys into
-          location-aware audio
-          experiences. Take your
-          seat, put on your
-          headphones and notice what
-          you would otherwise pass
-          by.
-        </p>
-      </section>
-
-      <section className="journeyMethod">
-        <div className="methodSteps">
-          <article>
-            <span>01</span>
-            <div>
-              <h3>
-                Pick a journey
-              </h3>
-              <p>
-                Choose a tour that
-                follows a bus or tram
-                route.
-              </p>
-            </div>
-          </article>
-
-          <article>
-            <span>02</span>
-            <div>
-              <h3>
-                Take your seat
-              </h3>
-              <p>
-                Start when you are on
-                board. Your location
-                keeps the experience
-                in sync.
-              </p>
-            </div>
-          </article>
-
-          <article>
-            <span>03</span>
-            <div>
-              <h3>
-                Look outside
-              </h3>
-              <p>
-                Stories arrive as the
-                places they belong to
-                come into view.
-              </p>
-            </div>
-          </article>
-        </div>
-
-        {secondaryImage?.imageUrl ? (
-          <div className="windowFrame methodWindow">
-            <img
-              src={
-                secondaryImage.imageUrl
-              }
-              alt={
-                secondaryImage.altText
-              }
-            />
-          </div>
-        ) : (
-          <div className="windowFrame methodWindow brandWindow">
-            <span>
-              Your journey.
-              <br />
-              More to notice.
-            </span>
-          </div>
-        )}
-      </section>
-
-      {shownTours.length > 0 && (
-        <section className="landingToursSection">
-          <header className="landingSectionHeading">
-            <div>
-              <p className="landingKicker">
-                START IN{" "}
-                {CURRENT_CITY.toUpperCase()}
-              </p>
-
-              <h2>
-                Find a story for
-                your journey.
-              </h2>
-            </div>
-
-            <Link href="/tours">
-              All journeys
-              <span>↗</span>
-            </Link>
-          </header>
-
-          <div className="editorialTourList">
-            {shownTours.map(
-              (option, index) => (
-                <TourListing
-                  key={
-                    option.experience
-                      .id
-                  }
-                  option={option}
-                  number={index + 1}
-                />
-              )
-            )}
-          </div>
-        </section>
-      )}
-
-      <section className="creatorLanding">
-        {thirdImage?.imageUrl && (
-          <div className="windowFrame creatorWindow">
-            <img
-              src={
-                thirdImage.imageUrl
-              }
-              alt={
-                thirdImage.altText
-              }
-            />
-          </div>
-        )}
-
-        <div className="creatorLandingCopy">
-          <p className="landingKicker">
-            FOR GUIDES
-          </p>
-
-          <h2>
-            Your knowledge.
-            <br />
-            Their journey.
-          </h2>
-
-          <p>
-            Turn the places and
-            stories you know into an
-            experience passengers can
-            discover as they travel.
-          </p>
-
-          <Link href="/guides">
-            Create with Beyond the Stops
-            <span>↗</span>
-          </Link>
-        </div>
-      </section>
-
-      <footer className="landingFooter">
-        <a href="/" className="landingBrand"><BrandLockup brand="rides" inverse /></a>
-
-        <p>
-          Stories for the space
-          between A and B.
-        </p>
-
-        <nav>
-          <Link href="/tours">
-            Tours
-          </Link>
-          <Link href="/guides">
-            Guides
-          </Link>
-        </nav>
-      </footer>
-    </main>
-  );
+  return <BrandHome brand="rides" primary={browse} links={[browse, guides, signin]} description="Location-aware audio experiences that reveal the stories behind the places you pass.">
+    <HomeHero title="Audio tours by bus, tram and train" intro="Discover the stories behind the places you pass. Listen as you travel, with audio experiences that unfold in sync with your location." primary={browse} secondary={{ label: "How it works", href: "#how-it-works" }} image={heroImage?.imageUrl || heroTour?.coverImageUrl} alt={heroImage?.altText || heroTour?.experience.title} />
+    <HomeSection title="Explore journeys" intro="Choose a journey and discover the stories along the route." link={{label:"All journeys",href:"/tours"}}>
+      {shownTours.length ? <div className="bts-home-card-grid">
+        {shownTours.map(option => <ExperienceCard key={option.experience.id} title={option.experience.title} description={option.summary} href={tourHref(option)} image={option.coverImageUrl} alt={option.experience.title} location={[option.city,option.badge].filter(Boolean).join(" · ")} meta={option.experience.durationMinutes ? `About ${option.experience.durationMinutes} mins` : undefined} price={formatPrice(option)} action="View journey" />)}
+      </div> : <p>Browse the full journey catalogue to see available experiences.</p>}
+    </HomeSection>
+    <HomeSteps steps={[
+      { title: "Choose a journey", text: "Find an audio experience that follows the public transport route you want to take." },
+      { title: "Get on board", text: "Start the experience when you are on board. Your location keeps the stories in sync with your journey." },
+      { title: "Listen and look outside", text: "Use your headphones and discover the places, people and events as they come into view." },
+    ]}/>
+    <HomeCallout title="Create your own audio tour" link={guides} secondary={signin}>
+      <p>Are you a guide or local storyteller? Turn the places and stories you know into an experience passengers can discover as they travel.</p>
+    </HomeCallout>
+  </BrandHome>;
 }

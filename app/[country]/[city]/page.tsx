@@ -335,7 +335,7 @@ export default async function CityPage({
 
           <Link href="/tours">
             Explore all
-            <span>↗</span>
+            
           </Link>
         </header>
 
@@ -406,12 +406,7 @@ export default async function CityPage({
                   </strong>
                 </div>
 
-                <span
-                  className="cityJourneyArrow"
-                  aria-hidden="true"
-                >
-                  ↗
-                </span>
+                
               </Link>
             )
           )}

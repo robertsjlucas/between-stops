@@ -184,7 +184,7 @@
 .cityJourney {
   display: grid;
   padding: 28px 4px;
-  grid-template-columns: 70px minmax(0, 1fr) 160px 28px;
+  grid-template-columns: 70px minmax(0, 1fr) 160px;
   align-items: center;
   gap: 24px;
   border-bottom: 1px solid var(--city-line);
@@ -243,9 +243,7 @@
   font-size: 13px;
 }
 
-.cityJourneyArrow {
-  font-size: 21px;
-}
+
 
 .citySearchIntent {
   display: grid;
@@ -312,7 +310,7 @@
   }
 
   .cityJourney {
-    grid-template-columns: 50px minmax(0, 1fr) 28px;
+    grid-template-columns: 50px minmax(0, 1fr);
   }
 
   .cityJourneyMeta {
@@ -351,7 +349,7 @@
   }
 
   .cityJourney {
-    grid-template-columns: 36px minmax(0, 1fr) 20px;
+    grid-template-columns: 36px minmax(0, 1fr);
     gap: 12px;
   }
 

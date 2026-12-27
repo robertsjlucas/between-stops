@@ -93,7 +93,7 @@ export default async function GuidesPage() {
               href="/login?next=/creator"
             >
               Open Creator Studio
-              <span>↗</span>
+              
             </Link>
 
             <Link
@@ -276,7 +276,7 @@ export default async function GuidesPage() {
 
         <Link href="/login?next=/creator">
           Open Creator Studio
-          <span>↗</span>
+          
         </Link>
       </section>
 
