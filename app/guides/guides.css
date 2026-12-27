@@ -135,7 +135,7 @@
 .guideSignature {
   min-height: 580px;
   overflow: hidden;
-  border-radius: 28px 150px 28px 28px;
+  border-radius: 0 150px 0 0;
   background: var(--guide-deep-blue);
   color: #fff;
 }
@@ -261,7 +261,7 @@
 .guideProcessVisual {
   min-height: 520px;
   overflow: hidden;
-  border-radius: 120px 24px 24px 24px;
+  border-radius: 0 120px 0 0;
   background: var(--guide-light-blue);
 }
 
@@ -514,7 +514,7 @@
 
   .guideSignature {
     min-height: 420px;
-    border-radius: 22px 95px 22px 22px;
+    border-radius: 0 95px 0 0;
   }
 
   .guideSignatureInner {
@@ -548,7 +548,7 @@
   }
 
   .guideProcessVisual {
-    border-radius: 78px 20px 20px 20px;
+    border-radius: 0 78px 0 0;
   }
 
   .guidePrinciples {

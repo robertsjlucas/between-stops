@@ -3660,7 +3660,7 @@ img[src*="between-stops-logo-dark.png"] {
 .overviewArt {
   min-height: 270px;
   margin-bottom: 28px;
-  border-radius: 0 0 28px 88px;
+  border-radius: 0 88px 0 0;
   box-shadow: 0 16px 40px rgba(29, 61, 117, 0.08);
 }
 
@@ -3791,7 +3791,7 @@ img[src*="between-stops-logo-dark.png"] {
 
   .overviewArt {
     min-height: 245px;
-    border-radius: 0 0 24px 70px;
+    border-radius: 0 70px 0 0;
   }
 
   .overviewHero > h1 {
@@ -4281,4 +4281,40 @@ body[data-hide-platform-feedback="true"] .platformFeedback {
 .cancelCurrentJourneyButton:hover {
   border-color: #b9bdc2;
   color: #373737;
+}
+
+/* Shared public-facing brand geometry: one curved top-right corner. */
+:root {
+  --bs-card-corner: 0 clamp(42px, 5vw, 76px) 0 0;
+  --bs-small-card-corner: 0 36px 0 0;
+}
+.catalogueNotice,
+.catalogueEmpty,
+.preflightCard,
+.startDirectionsCard,
+.offlineDownloadCard,
+.liveJourneyTimeline,
+.journeyCompleteCard,
+.completionReviewCard,
+.completionTipCard,
+.destinationRecommendations,
+.creatorRoute,
+.creatorStories,
+.creatorAdd,
+.creatorLocation,
+.directionChoiceBlock {
+  border-radius: var(--bs-card-corner);
+}
+.publicReviewCard,
+.routeNotice,
+.previousCue,
+.directionNotice,
+.detectedDirectionNotice,
+.destinationRecommendationCard,
+.recommendationArtwork,
+.errorNotice,
+.tipMessage,
+.storyTranscript .cueCopy,
+.platformFeedbackPanel {
+  border-radius: var(--bs-small-card-corner);
 }
