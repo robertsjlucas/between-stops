@@ -20,3 +20,8 @@
 @media(prefers-reduced-motion:reduce){.umbrellaOption{transition:none}.umbrellaOption:hover{transform:none}}
 
 .drivesIntro h1{color:var(--bts-drives-ink)}
+
+.umbrella-shell{display:flex;flex-direction:column;min-height:100svh}
+.umbrella-shell .umbrella{min-height:0;flex:1}
+.umbrella-header{display:flex;align-items:center;justify-content:space-between;gap:18px}
+.umbrellaContact{font-size:14px;font-weight:650;text-decoration:underline!important;text-underline-offset:4px}

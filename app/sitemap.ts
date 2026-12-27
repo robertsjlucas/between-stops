@@ -19,6 +19,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${baseUrl}/walks`, changeFrequency: "weekly", priority: 0.9 },
     { url: `${baseUrl}/tours`, changeFrequency: "daily", priority: 0.9 },
     { url: `${baseUrl}/guides`, changeFrequency: "monthly", priority: 0.6 },
+    { url: `${baseUrl}/contact`, changeFrequency: "monthly", priority: 0.5 },
   ];
   try {
     const tours = await loadPublishedExperiences(createPublicServerClient());

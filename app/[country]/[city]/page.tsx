@@ -512,6 +512,7 @@ export default async function CityPage({
           <Link href="/guides">
             For guides
           </Link>
+          <a href="/contact?brand=rides">Get in touch</a>
         </nav>
       </footer>
     </main>

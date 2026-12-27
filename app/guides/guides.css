@@ -570,3 +570,5 @@
   font-weight: 800;
   letter-spacing: -.04em;
 }
+
+.guidesFooterLinks{display:flex;flex-wrap:wrap;gap:18px}.guidesFooterLinks a{color:#fff;font-size:12px;font-weight:750;text-decoration:none}.guidesFooterLinks a:hover{text-decoration:underline}

@@ -1,5 +1,7 @@
 import { BrandLockup } from "@/components/brand-lockup";
 import type { Metadata } from "next";
+import { BrandFooter } from "@/components/brand-home";
+import "./brand-home.css";
 import "./umbrella.css";
 
 export const metadata: Metadata = {
@@ -22,9 +24,11 @@ const experiences = [
 
 export default function HomePage() {
   return (
+    <div className="bts-home bts-home--parent umbrella-shell">
     <main className="umbrella">
-      <header className="umbrellaBrand">
-        <BrandLockup />
+      <header className="umbrella-header">
+        <div className="umbrellaBrand"><BrandLockup /></div>
+        <a className="umbrellaContact" href="/contact?brand=general">Get in touch</a>
       </header>
       <section className="umbrellaIntro">
         <h1>Every journey<br />has a story.</h1>
@@ -42,5 +46,7 @@ export default function HomePage() {
         ))}
       </nav>
     </main>
+    <BrandFooter brand="parent" links={[]} description="Discover the people, places and stories beyond the familiar — however you travel." />
+    </div>
   );
 }

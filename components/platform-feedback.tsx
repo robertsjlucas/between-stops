@@ -33,7 +33,7 @@ export function PlatformFeedback() {
     setStatus("Thank you. Your report has been sent.");
   }
 
-  if (pathname === "/" || pathname === "/drives") return null;
+  if (pathname === "/" || pathname === "/drives" || pathname === "/contact") return null;
 
   return (
     <div className="platformFeedback">

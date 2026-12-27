@@ -4901,6 +4901,7 @@ export default function Home() {
           <strong>Beyond the Stops</strong>
           <span>There’s more to the journey.</span>
           <a href="/guides">For guides</a>
+          <a href="/contact?brand=rides">Get in touch</a>
         </footer>
       </main>
     );

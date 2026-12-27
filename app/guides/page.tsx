@@ -288,9 +288,7 @@ export default async function GuidesPage() {
           between A and B.
         </p>
 
-        <Link href="/tours">
-          Explore journeys
-        </Link>
+        <nav aria-label="Guide links" className="guidesFooterLinks"><Link href="/tours">Explore journeys</Link><a href="/contact?brand=rides">Get in touch</a></nav>
       </footer>
     </main>
   );
