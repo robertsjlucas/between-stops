@@ -1,5 +1,6 @@
 "use client";
 
+import { BrandLockup } from "@/components/brand-lockup";
 import {
   useEffect,
   useMemo,
@@ -265,11 +266,7 @@ function CreatorFooter() {
     <footer className="creatorFooter">
       <div>
         <strong className="creatorFooterBrand">
-          <img
-            src="/branding/between-stops-logo-light.png?v=1"
-            alt=""
-          />
-          <span>Beyond the Stops</span>
+          <BrandLockup brand="rides" inverse compact />
         </strong>
         <span>
           © {new Date().getFullYear()}
@@ -3957,11 +3954,7 @@ export default function CreatorPage() {
       <main className="creatorStudioShell">
         <header className="creatorBrandHeader">
           <div className="creatorLogo">
-            <img
-              src="/branding/between-stops-logo-light.png?v=1"
-              alt=""
-            />
-            <span>Beyond the Stops</span>
+          <BrandLockup brand="rides" inverse compact />
           </div>
 
           <div>
@@ -4212,7 +4205,7 @@ export default function CreatorPage() {
 
                     {!project.coverImage?.url && (
                       <div className="projectCardPlaceholder" aria-label="Experience image placeholder">
-                        <img src="/branding/between-stops-logo-light.png?v=1" alt="" />
+                        <img src="/branding/bts-rides.svg" alt="" />
                         <div>
                           <small>BEYOND THE STOPS</small>
                           <strong>{choice?.label ?? "A new journey"}</strong>
@@ -4340,11 +4333,7 @@ export default function CreatorPage() {
         <header className="creatorBrandHeader">
           <div>
             <div className="creatorLogo">
-              <img
-                src="/branding/between-stops-logo-light.png?v=1"
-                alt=""
-              />
-              <span>Beyond the Stops</span>
+          <BrandLockup brand="rides" inverse compact />
             </div>
 
             <p className="creatorAreaLabel">
@@ -4588,11 +4577,7 @@ export default function CreatorPage() {
       <main className="creatorStudioShell">
         <header className="creatorBrandHeader">
           <div className="creatorLogo">
-            <img
-              src="/branding/between-stops-logo-light.png?v=1"
-              alt=""
-            />
-            <span>Beyond the Stops</span>
+          <BrandLockup brand="rides" inverse compact />
           </div>
 
           <button
@@ -4696,11 +4681,7 @@ export default function CreatorPage() {
         <header className="creatorBrandHeader">
           <div>
             <div className="creatorLogo">
-              <img
-                src="/branding/between-stops-logo-light.png?v=1"
-                alt=""
-              />
-              <span>Beyond the Stops</span>
+          <BrandLockup brand="rides" inverse compact />
             </div>
 
             <p className="creatorAreaLabel">
@@ -5138,11 +5119,7 @@ export default function CreatorPage() {
         <header className="creatorBrandHeader studioBrandHeader">
           <div>
             <div className="creatorLogo">
-              <img
-                src="/branding/between-stops-logo-light.png?v=1"
-                alt=""
-              />
-              <span>Beyond the Stops</span>
+          <BrandLockup brand="rides" inverse compact />
             </div>
 
             <p className="creatorAreaLabel">
@@ -6101,11 +6078,7 @@ export default function CreatorPage() {
       <header className="creatorBrandHeader">
         <div>
           <div className="creatorLogo">
-            <img
-              src="/branding/between-stops-logo-light.png?v=1"
-              alt=""
-            />
-            <span>Beyond the Stops</span>
+          <BrandLockup brand="rides" inverse compact />
           </div>
 
           <p className="creatorAreaLabel">

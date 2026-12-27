@@ -1,11 +1,11 @@
 :root {
   --city-dark: #373737;
-  --city-blue-light: #7caded;
-  --city-blue-mid: #2657af;
-  --city-blue-deep: #1d3d75;
-  --city-orange: #ff8b25;
+  --city-blue-light: #82A6D2;
+  --city-blue-mid: #3B5678;
+  --city-blue-deep: #3B5678;
+  --city-orange: #3B5678;
   --city-white: #ffffff;
-  --city-soft: #f7f8fa;
+  --city-soft: #F8F7F4;
   --city-line: #e2e4e7;
   --city-muted: #6d7075;
 }

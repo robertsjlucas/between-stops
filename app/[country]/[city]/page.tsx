@@ -1,3 +1,4 @@
+import { BrandLockup } from "@/components/brand-lockup";
 import {
   absolutePublicUrl,
   breadcrumbStructuredData,
@@ -95,6 +96,7 @@ export async function generateMetadata({
     );
 
   return {
+    icons: { icon: "/branding/bts-rides.svg" },
     title: `${cityName} Bus & Tram Audio Guides`,
     description:
       `Discover ${cityName} through location-aware audio guides for bus and tram journeys. Hear stories and explore places while you travel.`,
@@ -225,11 +227,7 @@ export default async function CityPage({
           href="/"
           aria-label="Beyond the Stops home"
         >
-          <img
-            src="/branding/between-stops-logo-light.png?v=1"
-            alt=""
-          />
-          <span>Beyond the Stops</span>
+          <BrandLockup brand="rides" />
         </Link>
 
         <nav
@@ -504,11 +502,7 @@ export default async function CityPage({
           className="cityBrand"
           href="/"
         >
-          <img
-            src="/branding/between-stops-logo-light.png?v=1"
-            alt=""
-          />
-          <span>Beyond the Stops</span>
+          <BrandLockup brand="rides" inverse />
         </Link>
 
         <p>

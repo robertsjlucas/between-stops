@@ -1,3 +1,4 @@
+import { BrandLockup } from "@/components/brand-lockup";
 import type { Metadata } from "next";
 import Link from "next/link";
 
@@ -17,6 +18,7 @@ import "../home.css";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
+  icons: { icon: "/branding/bts-rides.svg" },
   title: "Audio guides for public transport journeys",
   description:
     "Discover stories, places and people as you travel by bus, tram or train. Location-aware audio experiences for journeys you are already making.",
@@ -217,13 +219,7 @@ export default async function LandingPage() {
           href="/"
           aria-label="Beyond the Stops home"
         >
-          <img
-            src="/branding/between-stops-logo-light.png?v=1"
-            alt=""
-          />
-          <span>
-            Beyond the Stops
-          </span>
+          <BrandLockup brand="rides" />
         </Link>
 
         <nav
@@ -295,7 +291,7 @@ export default async function LandingPage() {
             ) : (
               <div className="brandFallback">
                 <img
-                  src="/branding/between-stops-logo-light.png?v=1"
+                  src="/branding/bts-rides.svg"
                   alt=""
                 />
               </div>
@@ -483,7 +479,7 @@ export default async function LandingPage() {
       </section>
 
       <footer className="landingFooter">
-        <strong>Beyond the Stops</strong>
+        <a href="/" className="landingBrand"><BrandLockup brand="rides" inverse /></a>
 
         <p>
           Stories for the space

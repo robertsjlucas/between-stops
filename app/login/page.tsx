@@ -1,5 +1,6 @@
 "use client";
 
+import { BrandLockup } from "@/components/brand-lockup";
 import { useEffect, useState, type FormEvent } from "react";
 import { createClient } from "@/lib/supabase/client";
 import "./login.css";
@@ -102,8 +103,7 @@ export default function LoginPage() {
       <section className="loginCard">
         <header className="loginHeader">
           <div className="loginHeaderBrand">
-            <img src="/branding/between-stops-logo-light.png?v=1" alt="" />
-            <div><div className="loginLogo">Beyond the Stops</div><p className="loginArea">{areaLabel}</p></div>
+            <div><BrandLockup brand="rides" inverse compact /><p className="loginArea">{areaLabel}</p></div>
           </div>
           <a href="/">Passenger view</a>
         </header>

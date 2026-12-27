@@ -1,11 +1,11 @@
 :root {
   --bs-dark: #373737;
-  --bs-blue-light: #7caded;
-  --bs-blue-mid: #2657af;
-  --bs-blue-deep: #1d3d75;
-  --bs-orange: #ff8b25;
+  --bs-blue-light: #82A6D2;
+  --bs-blue-mid: #3B5678;
+  --bs-blue-deep: #3B5678;
+  --bs-orange: #3B5678;
   --bs-white: #ffffff;
-  --bs-soft: #f7f8fa;
+  --bs-soft: #F8F7F4;
   --bs-line: #e2e4e7;
   --bs-muted: #6d7075;
 }

@@ -1,12 +1,12 @@
 :root {
   --guide-dark: #373737;
-  --guide-light-blue: #7caded;
-  --guide-mid-blue: #2657af;
-  --guide-deep-blue: #1d3d75;
-  --guide-orange: #ff8b25;
+  --guide-light-blue: #82A6D2;
+  --guide-mid-blue: #3B5678;
+  --guide-deep-blue: #3B5678;
+  --guide-orange: #3B5678;
   --guide-line: #e2e4e7;
   --guide-muted: #6d7075;
-  --guide-soft: #f7f8fa;
+  --guide-soft: #F8F7F4;
 }
 
 .guidesPage {

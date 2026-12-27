@@ -1,3 +1,4 @@
+import { BrandLockup } from "@/components/brand-lockup";
 import type { Metadata } from "next";
 import "./umbrella.css";
 
@@ -23,8 +24,7 @@ export default function HomePage() {
   return (
     <main className="umbrella">
       <header className="umbrellaBrand">
-        <img src="/branding/between-stops-logo-light.png?v=1" alt="" width="52" height="52" />
-        <span>Beyond the Stops</span>
+        <BrandLockup />
       </header>
       <section className="umbrellaIntro">
         <h1>Every journey<br />has a story.</h1>

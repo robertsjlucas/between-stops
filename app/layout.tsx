@@ -22,6 +22,7 @@ export const metadata: Metadata = {
   description:
     "Discover the stories behind the places you pass, on foot, by public transport or on the road.",
   applicationName: "Beyond the Stops",
+  icons: { icon: "/branding/bts-parent.svg" },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

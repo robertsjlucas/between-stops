@@ -1,3 +1,4 @@
+import { BrandLockup } from "@/components/brand-lockup";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
@@ -295,11 +296,7 @@ export default async function ExperiencePage({
           className="seoExperienceBrand"
           href="/"
         >
-          <img
-            src="/branding/between-stops-logo-light.png?v=1"
-            alt=""
-          />
-          <span>Beyond the Stops</span>
+          <BrandLockup brand="rides" />
         </Link>
 
         <Link

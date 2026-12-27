@@ -1,5 +1,6 @@
 "use client";
 
+import { BrandLockup } from "@/components/brand-lockup";
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { lineString, point } from "@turf/helpers";
@@ -4628,14 +4629,7 @@ export default function Home() {
     return (
       <main className="shell">
         <header className="brandHeader">
-          <div className="brandMark">
-            <img
-              src="/branding/between-stops-logo-light.png?v=1"
-              alt=""
-            />
-          </div>
-
-          <span>Beyond the Stops</span>
+          <BrandLockup brand="rides" inverse compact />
 
           <div className="passengerHeaderActions">
             <a className="homeBubbleButton" href="/guides">
@@ -5022,13 +5016,7 @@ export default function Home() {
     return (
       <main className="shell">
         <header className="topBar">
-          <span className="miniBrand">
-            <img
-              src="/branding/between-stops-logo-light.png?v=1"
-              alt=""
-            />
-            <span>Beyond the Stops</span>
-          </span>
+          <BrandLockup brand="rides" inverse compact />
 
           <button
             className="textButton homeBubbleButton"
@@ -5588,13 +5576,7 @@ export default function Home() {
     return (
       <main className="shell preflightShell">
         <header className="topBar">
-          <span className="miniBrand">
-            <img
-              src="/branding/between-stops-logo-light.png?v=1"
-              alt=""
-            />
-            <span>Beyond the Stops</span>
-          </span>
+          <BrandLockup brand="rides" inverse compact />
 
           <button
             className="textButton homeBubbleButton"
@@ -5723,13 +5705,7 @@ export default function Home() {
     <main className="journeyShell">
       <header className="journeyHeader">
         <div>
-          <span className="miniBrand">
-            <img
-              src="/branding/between-stops-logo-light.png?v=1"
-              alt=""
-            />
-            <span>Beyond the Stops</span>
-          </span>
+          <BrandLockup brand="rides" inverse compact />
 
           <p>
             {selectedOption.transportLabel}

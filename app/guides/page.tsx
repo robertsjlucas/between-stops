@@ -1,3 +1,4 @@
+import { BrandLockup } from "@/components/brand-lockup";
 import type { Metadata } from "next";
 import Link from "next/link";
 
@@ -12,6 +13,7 @@ import "./guides.css";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
+  icons: { icon: "/branding/bts-rides.svg" },
   title: "Create a tour",
   description:
     "Turn your knowledge of a place into a public-transport audio experience with Beyond the Stops.",
@@ -49,11 +51,7 @@ export default async function GuidesPage() {
           className="guidesBrand"
           href="/"
         >
-          <img
-            src="/branding/between-stops-logo-light.png?v=1"
-            alt=""
-          />
-          <span>Beyond the Stops</span>
+          <BrandLockup brand="rides" />
         </Link>
 
         <nav>
@@ -283,7 +281,7 @@ export default async function GuidesPage() {
       </section>
 
       <footer className="guidesFooter">
-        <strong>Beyond the Stops</strong>
+        <a href="/" className="guidesBrand"><BrandLockup brand="rides" inverse /></a>
 
         <p>
           Stories for the space

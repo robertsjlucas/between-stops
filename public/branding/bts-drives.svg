@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <path fill="#C58270" d="M0 0H70A30 30 0 0 1 100 30V100H0Z"/>
+  <g fill="none" stroke="#171717" stroke-width="2.3" stroke-linecap="butt" stroke-linejoin="round">
+    <path d="M29 20V80"/>
+    <path stroke-dasharray="2.3 3" d="M29 20H47C61.8 20 71 25.4 71 34.4S61.8 48.2 47 48.2H29"/>
+    <path d="M29 51.8H50C66.4 51.8 76 57 76 65.9S66.4 80 50 80H29"/>
+    <g fill="#fff">
+      <circle cx="29" cy="20" r="7.4"/>
+      <circle cx="29" cy="50" r="7.4"/>
+      <circle cx="29" cy="80" r="7.4"/>
+    </g>
+  </g>
+</svg>
